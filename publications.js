@@ -1,6 +1,8 @@
 {
 const ME='P. Seenoi';
 const journal=[
+ {y:2026,t:'Stable and efficient covariance estimation for sample L-moments using H\u00e1jek projections',a:'J. Park, P. Seenoi, J.-S. Park',s:'arXiv preprint arXiv:2610.41640',d:'10.48550/arXiv.2610.41640'},
+ {y:2026,t:'Exact covariance structure and efficient computation for L-comoments',a:'P. Seenoi, J.-S. Park',s:'arXiv preprint arXiv:2610.28387',d:'10.48550/arXiv.2610.28387'},
  {y:2026,t:'LHmom: An R package for higher order L-moment estimation',a:'P. Seenoi, Y. Shin, P. Busababodhin, J.-S. Park',s:'<i>SoftwareX</i> 35, 102962',d:'10.1016/j.softx.2026.102962'},
  {y:2026,t:'XGBoost-Deep Residual (FedXGB-ResNet) collaborative porosity prediction in a federated learning framework',a:'T. Zhao, G. Chen, J. Li, C. Pang, P. Seenoi, N. Papukdee, P. Busababodhin',s:'<i>Journal of Seismic Exploration</i> 35(2), 025440094',d:'10.36922/jse025440094'},
  {y:2025,t:'Hybrid convolutional neural network–graph attention network–gradient boosting decision tree model for seismic impedance inversion prediction',a:'T. Zhao, G. Chen, C. Pang, P. Seenoi, N. Papukdee, P. Busababodhin, Y. Du',s:'<i>Journal of Seismic Exploration</i> 34(5), 81',d:'10.36922/jse025310051'},
@@ -15,14 +17,9 @@ const journal=[
  {y:2014,t:'The length-biased exponentiated inverted Weibull distribution',a:'P. Seenoi, T. Supapakorn, W. Bodhisuwan',s:'<i>International Journal of Pure and Applied Mathematics</i> 92(2), 191–206',d:'10.12732/ijpam.v92i2.5'},
  {y:2012,t:'A rainfall distribution for the Lampao site in the Chi River Basin, Thailand',a:'B. Kumphon, A. Kaew-Man, P. Seenoi',s:'<i>Journal of Water Resource and Protection</i> 4(10), 866\u2013869',d:'10.4236/jwarp.2012.410101'}
 ];
-const preprints=[
- {y:2026,t:'Stable and efficient covariance estimation for sample L-moments using Hájek projections',a:'J. Park, P. Seenoi, J.-S. Park',s:'arXiv:2610.41640',u:'https://arxiv.org/abs/2610.41640'},
- {y:2026,t:'Exact covariance structure and efficient computation for L-comoments',a:'P. Seenoi, J.-S. Park',s:'arXiv:2610.28387',u:'https://arxiv.org/abs/2610.28387'}
-];
 const row=p=>{
  const link=p.d?` &middot; <a href="https://doi.org/${p.d}">doi:${p.d}</a>`:(p.u?` &middot; <a href="${p.u}">abstract</a>`:'');
  return `<li><span class="y">${p.y}</span><div><div class="t">${p.t}</div><div class="au">${p.a.replace(ME,'<b>'+ME+'</b>')}</div><div class="src">${p.s}${link}</div></div></li>`;
 };
 document.getElementById('journal').innerHTML=journal.map(row).join('');
-document.getElementById('preprints').innerHTML=preprints.map(row).join('');
 }
