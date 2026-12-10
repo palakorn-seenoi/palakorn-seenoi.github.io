@@ -4,4 +4,4 @@ Personal academic website of Palakorn Seenoi, Department of Statistics, Faculty 
 
 Live at https://palakorn-seenoi.github.io
 
-Plain static HTML (no build step). To update, edit `index.html` (the publication list is the `journal` and `preprints` arrays near the end of the file) and commit to `main`.
+Plain static HTML (no build step), one page per menu item: index, research, publications, software, teaching, contact. Shared style in `style.css`, light/dark toggle in `site.js`, header figures in `figures.js`. The publication list is the `journal` and `preprints` arrays in `publications.js`.
