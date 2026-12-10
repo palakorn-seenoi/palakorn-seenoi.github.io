@@ -6,4 +6,6 @@ tg.addEventListener('click',()=>{const n=isDark()?'light':'dark';root.dataset.th
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',label);
 label();
 const yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
+const ext=()=>document.querySelectorAll('a[href^="http"]').forEach(a=>{if(a.host!==location.host||a.pathname.split('/')[1]!==''&&!a.pathname.endsWith('.html')){a.target='_blank';a.rel='noopener'}});
+document.addEventListener('DOMContentLoaded',ext);
 }
