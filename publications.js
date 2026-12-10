@@ -16,7 +16,7 @@ const journal=[
  {y:2019,t:'The log beta generalized Weibull regression model for lifetime data',a:'N. Chanasriphum, P. Seenoi, W. Srisodaphol',s:'<i>Journal of Physics: Conference Series</i> 1366, 012121',d:'10.1088/1742-6596/1366/1/012121'},
  {y:2014,t:'The length-biased exponentiated inverted Weibull distribution',a:'P. Seenoi, T. Supapakorn, W. Bodhisuwan',s:'<i>International Journal of Pure and Applied Mathematics</i> 92(2), 191–206',d:'10.12732/ijpam.v92i2.5'},
  {y:2012,t:'A rainfall distribution for the Lampao site in the Chi River Basin, Thailand',a:'B. Kumphon, A. Kaew-Man, P. Seenoi',s:'<i>Journal of Water Resource and Protection</i> 4(10), 866\u2013869',d:'10.4236/jwarp.2012.410101'},
- {y:2010,t:'Test statistics for selecting multiple linear regression models (in Thai)',a:'P. Seenoi',s:'<i>Burapha Science Journal</i> 15(2), 47\u201356',u:'https://scijournal.buu.ac.th/index.php/sci/article/view/827'}
+ {y:2010,t:'Test statistics for selecting multiple linear regression models (in Thai)',a:'P. Seenoi, J. Jitthavech',s:'<i>Burapha Science Journal</i> 15(2), 47\u201356',u:'https://scijournal.buu.ac.th/index.php/sci/article/view/827'}
 ];
 const row=p=>{
  const link=p.d?` &middot; <a href="https://doi.org/${p.d}">doi:${p.d}</a>`:(p.u?` &middot; <a href="${p.u}">article page</a>`:'');
