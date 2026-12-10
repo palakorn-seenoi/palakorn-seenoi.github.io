@@ -68,3 +68,5 @@ nav a.l.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--acc)
 main>section:first-child{border-top:0}
 .page{padding-top:clamp(20px,3vw,36px)}
 .more{display:inline-block;margin-top:6px;font-size:15px}
+dl.swl{grid-template-columns:5em minmax(0,1fr);gap:4px 12px;font-size:14px}
+@media(max-width:600px){dl.swl{grid-template-columns:5em minmax(0,1fr)}dl.swl dd{margin-bottom:0}}
