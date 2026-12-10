@@ -70,3 +70,10 @@ main>section:first-child{border-top:0}
 .more{display:inline-block;margin-top:6px;font-size:15px}
 dl.swl{grid-template-columns:5em minmax(0,1fr);gap:4px 12px;font-size:14px}
 @media(max-width:600px){dl.swl{grid-template-columns:5em minmax(0,1fr)}dl.swl dd{margin-bottom:0}}
+pre.r{background:light-dark(#1e2030,#0a0b14);color:#e6e8f2;border:1px solid light-dark(transparent,#262838);line-height:1.7;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre.r .cm{color:#8b90a8;font-style:italic}
+pre.r .ns{color:#7fb4ff}
+pre.r .op{color:#ff9e64}
+pre.r .fn{color:#f5c76b}
+pre.r .pn{color:#c0c5d8}
+pre.r .st{color:#9ece6a}
