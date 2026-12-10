@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palakorn Seenoi</title>
+<meta name="claude:search" content="A personal academic homepage for a statistician working on extreme value statistics and L-moment methods. Visitors read a short bio, research interests, a list of publications with DOI links, preprints and R software. It looks like a clean journal page with a return-level curve drawn at the top.">
+<meta name="description" content="Palakorn Seenoi, Department of Statistics, Faculty of Science, Khon Kaen University. Extreme value statistics, L-moments, TL-moments, return levels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, calm, a statistician's homepage; facts first, little decoration
+   IDEA: a page from a journal: title block, one figure, then reference lists
+   PICTURE: a GEV return-level plot (fitted curve, band, annual maxima) drawn in SVG
+   COLOUR and TYPE: white, ink #14110f, ultramarine #1d2bd8, cool grey; Spectral + Inter
+   LAYOUT: one reading column, figure breaking out wide in the header, numbered reference lists */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e9f2);--mute:light-dark(#5d6170,#a3a7b8);
+ --rule:light-dark(#e3e5ec,#262838);--acc:light-dark(#1d2bd8,#8f99ff);--band:light-dark(#f4f5f9,#141626);--soft:light-dark(#dfe2ff,#272c66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc);text-decoration-thickness:1px;text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:56px}
+nav .name{font:600 17px Spectral,Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav a.l{color:var(--mute);text-decoration:none;font-size:14px;padding:12px 0}
+nav a.l:hover{color:var(--acc)}
+header{padding:clamp(28px,5vw,60px) 0 clamp(20px,3vw,36px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,48px);align-items:center}
+.who{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.photo{flex:none;width:96px;height:96px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:600 34px Spectral,serif;color:var(--acc);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+h1{font:600 clamp(32px,5vw,46px)/1.05 Spectral,Georgia,serif;margin:0;text-wrap:balance}
+.role{color:var(--mute);margin:6px 0 0;font-size:15px}
+.lead{font:400 19px/1.55 Spectral,Georgia,serif;margin:0 0 18px;max-width:34em}
+.ids{display:flex;flex-wrap:wrap;gap:8px}
+.ids a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:20px;text-decoration:none;font-size:14px;color:var(--ink)}
+.ids a:hover{border-color:var(--acc);color:var(--acc)}
+.fig{position:relative;min-height:320px;background:var(--band);border-radius:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:13px;color:var(--mute);margin:8px 2px 0}
+section{padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--rule)}
+h2{font:600 30px/1.1 Spectral,Georgia,serif;margin:0 0 18px}
+h3{font:600 16px Inter,sans-serif;margin:26px 0 10px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+p{max-width:44em;margin:0 0 14px}
+ul.int{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+ul.int li{padding-left:18px;position:relative}
+ul.int li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+ol.pubs{margin:0;padding:0;list-style:none;counter-reset:p}
+ol.pubs li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:0 10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+ol.pubs li .y{font:500 15px Spectral,serif;color:var(--mute);padding-top:1px}
+.t{font:500 17px/1.4 Spectral,Georgia,serif}
+.au{font-size:14px;color:var(--mute);margin-top:2px}
+.au b{color:var(--ink);font-weight:600}
+.src{font-size:14px;margin-top:2px}
+.src i{font-style:italic}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--soft);color:var(--acc);margin-left:6px;vertical-align:1px}
+.sw{border:1px solid var(--rule);border-radius:10px;padding:20px 22px;max-width:44em}
+.sw .t{font-size:20px}
+pre{background:var(--band);padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:14px;margin:12px 0 0}
+dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 16px;margin:0}
+dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--mute);font-size:13px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px}}
+@media(max-width:600px){nav .wrap{gap:0 16px}dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}ol.pubs li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="name" href="#top">Palakorn Seenoi</a>
+ <a class="l" href="#about">About</a>
+ <a class="l" href="#research">Research</a>
+ <a class="l" href="#publications">Publications</a>
+ <a class="l" href="#software">Software</a>
+ <a class="l" href="#teaching">Teaching</a>
+ <a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<header id="top"><div class="wrap hero">
+ <div>
+  <div class="who">
+   <div class="photo"><img src="photo.jpg" alt="Photo of Palakorn Seenoi" width="96" height="96"></div>
+   <div>
+    <h1>Palakorn Seenoi</h1>
+    <p class="role">Assistant Professor, Department of Statistics, Faculty of Science<br>Khon Kaen University, Thailand</p>
+   </div>
+  </div>
+  <p class="lead">I work on statistical methods for extremes: how to estimate the size of rare events such as extreme rainfall, heat and sea waves from short records, and how to choose models that give reliable return levels.</p>
+  <div class="ids">
+   <a href="https://orcid.org/0000-0001-9374-070X">ORCID</a>
+   <a href="https://scholar.google.com/citations?user=onXF4ygAAAAJ">Google Scholar</a>
+   <a href="https://www.scopus.com/authid/detail.uri?authorId=56108816700">Scopus</a>
+   <a href="https://github.com/palakorn-seenoi">GitHub</a>
+   <a href="https://www.youtube.com/@palakornseenoi9016">YouTube</a>
+  </div>
+ </div>
+ <div>
+  <div class="fig"><svg id="rl" role="img" aria-label="Illustration of a GEV return-level plot: return level rises with return period, with a confidence band and annual maxima"></svg></div>
+  <p class="cap">Illustration: a GEV return-level curve with its confidence band and annual maxima.</p>
+ </div>
+</div></header>
+
+<main class="wrap">
+<section id="about">
+ <h2>About</h2>
+ <p>I am an Assistant Professor in the Department of Statistics, Faculty of Science, Khon Kaen University, Thailand. My research is in extreme value analysis and the estimation of heavy-tailed and flexible probability distributions, with applications to rainfall, temperature and other hydro-climatic data in Thailand.</p>
+ <p>Much of my recent work uses L-moment-type estimators (L-moments, LH-moments and trimmed L-moments), which behave well for the small and moderate samples typical of annual-maximum data. I also study Bayesian and likelihood methods for the four-parameter kappa distribution and data-driven choices such as the number of order statistics in r-largest models. I collaborate closely with Prof. Jeong-Soo Park (Chonnam National University, Korea) and with colleagues at Mahasarakham University, Thailand.</p>
+</section>
+
+<section id="research">
+ <h2>Research interests</h2>
+ <div class="cols">
+  <ul class="int">
+   <li>Extreme value theory and applications: GEV, GPD and r-largest order statistics</li>
+   <li>L-moments, LH-moments and trimmed L-moments (TL-moments)</li>
+   <li>Four-parameter kappa and other flexible distributions</li>
+  </ul>
+  <ul class="int">
+   <li>Return-level estimation and model selection for extremes</li>
+   <li>Bayesian inference for extremes</li>
+   <li>Statistical computing in R</li>
+  </ul>
+ </div>
+</section>
+
+<section id="publications">
+ <h2>Publications</h2>
+ <p class="au" style="max-width:none">Full and up-to-date list on <a href="https://scholar.google.com/citations?user=onXF4ygAAAAJ">Google Scholar</a> and <a href="https://orcid.org/0000-0001-9374-070X">ORCID</a>.</p>
+ <h3>Journal articles</h3>
+ <ol class="pubs" id="journal"></ol>
+ <h3>Preprints</h3>
+ <ol class="pubs" id="preprints"></ol>
+</section>
+
+<section id="software">
+ <h2>Software</h2>
+ <div class="sw">
+  <div class="t">LHmom <span class="tag">R package</span></div>
+  <p class="src" style="margin:6px 0 10px">Higher-order L-moment (LH-moment) estimation for extreme value and related distributions.</p>
+  <p class="au" style="margin:0">Code: <a href="https://github.com/palakorn-seenoi/LHmom">github.com/palakorn-seenoi/LHmom</a> &middot; Paper: <a href="https://doi.org/10.1016/j.softx.2026.102962">SoftwareX 35 (2026) 102962</a></p>
+<pre><code># install.packages("remotes")
+remotes::install_github("palakorn-seenoi/LHmom")</code></pre>
+ </div>
+</section>
+
+<section id="teaching">
+ <h2>Teaching</h2>
+ <div class="sw">
+  <div class="t">ProbStat: interactive learning media for probability and statistics <span class="tag">Thai</span></div>
+  <p class="src" style="margin:6px 0 10px">Companion website for SC602003 Elementary Statistics at Khon Kaen University. Eleven chapters, from probability and distributions to estimation, hypothesis testing, ANOVA, regression and categorical data, each with worked examples from the lecture notes, interactive calculators and graphs, and matching Excel formulas.</p>
+  <p class="au" style="margin:0">Open: <a href="https://palakorn-seenoi.github.io/ProbStat/">palakorn-seenoi.github.io/ProbStat</a> &middot; Source: <a href="https://github.com/palakorn-seenoi/ProbStat">github.com/palakorn-seenoi/ProbStat</a></p>
+ </div>
+</section>
+
+<section id="contact">
+ <h2>Contact</h2>
+ <dl>
+  <dt>Email</dt><dd><a href="mailto:palakorns@kku.ac.th">palakorns@kku.ac.th</a></dd>
+  <dt>Address</dt><dd>Department of Statistics, Faculty of Science, Khon Kaen University, Khon Kaen 40002, Thailand</dd>
+  <dt>ORCID</dt><dd><a href="https://orcid.org/0000-0001-9374-070X">0000-0001-9374-070X</a></dd>
+  <dt>YouTube</dt><dd><a href="https://www.youtube.com/@palakornseenoi9016">@palakornseenoi9016</a></dd>
+  <dt>Scopus ID</dt><dd><a href="https://www.scopus.com/authid/detail.uri?authorId=56108816700">56108816700</a></dd>
+ </dl>
+</section>
+</main>
+
+<footer><div class="wrap">&copy; <span id="yr">2026</span> Palakorn Seenoi &middot; Last updated December 2026</div></footer>
+
+<script>
+{
+const ME='P. Seenoi';
+const journal=[
+ {y:2026,t:'LHmom: An R package for higher order L-moment estimation',a:'P. Seenoi, Y. Shin, P. Busababodhin, J.-S. Park',s:'<i>SoftwareX</i> 35, 102962',d:'10.1016/j.softx.2026.102962'},
+ {y:2026,t:'XGBoost-Deep Residual (FedXGB-ResNet) collaborative porosity prediction in a federated learning framework',a:'T. Zhao, G. Chen, J. Li, C. Pang, P. Seenoi, N. Papukdee, P. Busababodhin',s:'<i>Journal of Seismic Exploration</i> 35(2), 025440094',d:'10.36922/jse025440094'},
+ {y:2025,t:'Hybrid convolutional neural network–graph attention network–gradient boosting decision tree model for seismic impedance inversion prediction',a:'T. Zhao, G. Chen, C. Pang, P. Seenoi, N. Papukdee, P. Busababodhin, Y. Du',s:'<i>Journal of Seismic Exploration</i> 34(5), 81',d:'10.36922/jse025310051'},
+ {y:2025,t:'An attention-guided graph neural network and U-Net++-based reservoir porosity prediction system',a:'G. Chen, T. Zhao, C. Pang, P. Seenoi, N. Papukdee, P. Busababodhin',s:'<i>Journal of Seismic Exploration</i> 34(4), 70',d:'10.36922/jse025300044'},
+ {y:2025,t:'Time-lapse earthquake difference prediction based on physics-informed long short-term memory coupled with interpretability boosting',a:'T. Zhao, G. Chen, C. Pang, P. Seenoi, N. Papukdee, P. Busababodhin',s:'<i>Journal of Seismic Exploration</i> 34(3), 25',d:'10.36922/jse025310049'},
+ {y:2023,t:'Probability models and some mathematical techniques on parameter estimation for daily rainfall extremes: Application to daily rainfall in southern Thailand',a:'S. Suraphee, T. Phoophiwfa, W. Rattanametawee, P. Seenoi, A. Volodin, P. Busababodhin',s:'<i>Lobachevskii Journal of Mathematics</i> 44(11), 4881–4892',d:'10.1134/S1995080223110355'},
+ {y:2023,t:'Spatial dependence analysis of weekly moving cumulative rainfall for flood risk assessment',a:'P. Chomphuwiset, T. Phoophiwfa, W. Kannika, P. Seenoi, S. Suraphee, J.-S. Park, P. Busababodhin',s:'<i>Atmosphere</i> 14(10), 1525',d:'10.3390/atmos14101525'},
+ {y:2023,t:'Discrete odd inverse Pareto exponential distribution: Properties, estimation and applications',a:'P. Saengthong, P. Seenoi',s:'<i>Progress in Applied Science and Technology</i> 13(1)',d:'10.60101/past.2023.250004'},
+ {y:2020,t:'Bayesian inference in extremes using the four-parameter kappa distribution',a:'P. Seenoi, P. Busababodhin, J.-S. Park',s:'<i>Mathematics</i> 8(12), 2180',d:'10.3390/math8122180'},
+ {y:2020,t:'Extreme value modeling of maximum temperature in Upper Northeastern of Thailand',a:'P. Seenoi, R. Tangsuwan, S. Sukaram',s:'<i>Burapha Science Journal</i>, 804–821',d:''},
+ {y:2019,t:'The log beta generalized Weibull regression model for lifetime data',a:'N. Chanasriphum, P. Seenoi, W. Srisodaphol',s:'<i>Journal of Physics: Conference Series</i> 1366, 012121',d:'10.1088/1742-6596/1366/1/012121'},
+ {y:2014,t:'The length-biased exponentiated inverted Weibull distribution',a:'P. Seenoi, T. Supapakorn, W. Bodhisuwan',s:'<i>International Journal of Pure and Applied Mathematics</i> 92(2), 191–206',d:'10.12732/ijpam.v92i2.5'},
+ {y:2012,t:'A rainfall distribution for the Lampao site in the Chi River Basin, Thailand',a:'B. Kumphon, A. Kaew-Man, P. Seenoi',s:'<i>Journal of Water Resource and Protection</i> 4(10), 866\u2013869',d:'10.4236/jwarp.2012.410101'}
+];
+const preprints=[
+ {y:2026,t:'Stable and efficient covariance estimation for sample L-moments using Hájek projections',a:'J. Park, P. Seenoi, J.-S. Park',s:'arXiv:2610.41640',u:'https://arxiv.org/abs/2610.41640'},
+ {y:2026,t:'Exact covariance structure and efficient computation for L-comoments',a:'P. Seenoi, J.-S. Park',s:'arXiv:2610.28387',u:'https://arxiv.org/abs/2610.28387'}
+];
+const row=p=>{
+ const link=p.d?` &middot; <a href="https://doi.org/${p.d}">doi:${p.d}</a>`:(p.u?` &middot; <a href="${p.u}">abstract</a>`:'');
+ return `<li><span class="y">${p.y}</span><div><div class="t">${p.t}</div><div class="au">${p.a.replace(ME,'<b>'+ME+'</b>')}</div><div class="src">${p.s}${link}</div></div></li>`;
+};
+document.getElementById('journal').innerHTML=journal.map(row).join('');
+document.getElementById('preprints').innerHTML=preprints.map(row).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* return-level figure: GEV(mu=100, sigma=25, xi=0.1), purely illustrative */
+const s=document.getElementById('rl');
+const mu=100,sg=25,xi=0.1;
+const zT=T=>mu+sg/xi*(Math.pow(-Math.log(1-1/T),-xi)-1);
+const pts=[];let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+for(let i=1;i<=40;i++){const T=41/i;pts.push([T,zT(T)*(0.93+0.14*rnd())])}
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const small=W<420,L=small?36:48,R=16,Tp=18,B=small?34:40;
+ const lx=v=>L+(Math.log10(v)-0)/(3-0)*(W-L-R);
+ const ymin=60,ymax=320,ly=v=>Tp+(1-(v-ymin)/(ymax-ymin))*(H-Tp-B);
+ const Ts=[];for(let k=0;k<=60;k++)Ts.push(Math.pow(10,0.02+k*(2.98/60)));
+ const band=Ts.map(T=>[lx(T),ly(zT(T)*(1+0.06*Math.log10(T)**1.4))]).concat(Ts.slice().reverse().map(T=>[lx(T),ly(zT(T)*(1-0.05*Math.log10(T)**1.3))]));
+ const curve=Ts.map((T,i)=>(i?'L':'M')+lx(T).toFixed(1)+','+ly(zT(T)).toFixed(1)).join('');
+ const xt=[1,10,100,1000].map(v=>`<line x1="${lx(v)}" x2="${lx(v)}" y1="${Tp}" y2="${H-B}" stroke="var(--rule)"/><text x="${lx(v)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${v}</text>`).join('');
+ const yt=[100,200,300].map(v=>`<line x1="${L}" x2="${W-R}" y1="${ly(v)}" y2="${ly(v)}" stroke="var(--rule)"/>`+(small?'':`<text x="${L-8}" y="${ly(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`)).join('');
+ const dots=pts.map(([T,z])=>`<circle cx="${lx(T).toFixed(1)}" cy="${ly(z).toFixed(1)}" r="3.2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>`).join('');
+ const t100=lx(100),z100=ly(zT(100));
+ s.innerHTML=`${xt}${yt}
+  <polygon points="${band.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="var(--soft)" opacity=".9"/>
+  <path d="${curve}" fill="none" stroke="var(--acc)" stroke-width="2.4"/>
+  ${dots}
+  <line x1="${t100}" x2="${t100}" y1="${z100}" y2="${H-B}" stroke="var(--acc)" stroke-dasharray="3 4"/>
+  <circle cx="${t100}" cy="${z100}" r="5" fill="var(--acc)"/>
+  <text x="${t100-8}" y="${z100-10}" text-anchor="end" font-size="13" fill="var(--ink)" font-family="Spectral,serif">100-year level</text>
+  <text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mute)">Return period (years)</text>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
